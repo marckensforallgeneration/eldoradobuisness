@@ -8,6 +8,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  background:#fff;
@@ -15,24 +16,29 @@ body{
  font-family:Arial,sans-serif;
  padding-bottom:75px;
 }
+
 header{
  padding:22px 16px;
  background:#fff;
  border-bottom:1px solid #eee;
  text-align:center;
 }
+
 header h1{
  margin:0;
  font-size:25px;
  font-weight:900;
 }
+
 header p{
  color:#777;
  margin:7px 0 0;
 }
+
 .search{
  padding:15px;
 }
+
 .search input{
  width:100%;
  padding:14px;
@@ -40,18 +46,73 @@ header p{
  border-radius:12px;
  font-size:16px;
 }
+
 section{
  padding:10px 15px 22px;
 }
+
 section h2{
  font-size:21px;
  margin-bottom:14px;
 }
+
+/* KATEGORI */
+
+.category-list{
+ display:flex;
+ flex-direction:column;
+ gap:11px;
+}
+
+.category{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:10px;
+ border:1px solid #eee;
+ border-radius:14px;
+ text-decoration:none;
+ color:#171717;
+ background:white;
+}
+
+.category img{
+ width:72px;
+ height:72px;
+ object-fit:cover;
+ border-radius:10px;
+ background:#f7f7f7;
+}
+
+.category-info{
+ flex:1;
+}
+
+.category-info h3{
+ margin:0 0 6px;
+ font-size:16px;
+}
+
+.category-info p{
+ margin:0;
+ color:#777;
+ font-size:12px;
+}
+
+.arrow{
+ font-size:23px;
+ color:#777;
+ padding-right:5px;
+}
+
+/* PRODUCTS */
+
 .products{
  display:grid;
  grid-template-columns:repeat(2,1fr);
  gap:13px;
 }
+
 .card{
  border:1px solid #eee;
  border-radius:14px;
@@ -59,6 +120,7 @@ section h2{
  background:white;
  padding:9px;
 }
+
 .card img{
  width:100%;
  height:145px;
@@ -66,14 +128,19 @@ section h2{
  border-radius:9px;
  background:#f7f7f7;
 }
+
 .card h3{
  font-size:15px;
  margin:10px 0 5px;
 }
+
 .price{
  font-weight:bold;
  color:#a87921;
 }
+
+/* BOTTOM NAV */
+
 nav{
  position:fixed;
  bottom:0;
@@ -84,11 +151,13 @@ nav{
  display:flex;
  justify-content:space-around;
  padding:15px 5px;
+ z-index:10;
 }
+
 nav a{
  text-decoration:none;
  color:#222;
- font-size:13px;
+ font-size:12px;
  font-weight:bold;
 }
 </style>
@@ -105,65 +174,128 @@ nav a{
 <input id="search" placeholder="Chèche yon pwodwi...">
 </div>
 
+<!-- KATEGORI -->
+
+<section id="kategori">
+<h2>Kategori</h2>
+
+<div class="category-list">
+
+<a class="category" href="#majik">
+<img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=300" alt="Pwodwi Majik">
+<div class="category-info">
+<h3>Pwodwi Majik</h3>
+<p>Pwodwi tradisyonèl</p>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a class="category" href="#phone">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300" alt="Phone">
+<div class="category-info">
+<h3>Phone</h3>
+<p>iPhone · Samsung · Tecno</p>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a class="category" href="#pano">
+<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=300" alt="Pano Solèy">
+<div class="category-info">
+<h3>Pano Solèy</h3>
+<p>Enèji solè</p>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a class="category" href="#konstriksyon">
+<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=300" alt="Konstriksyon">
+<div class="category-info">
+<h3>Konstriksyon</h3>
+<p>Materyèl konstriksyon</p>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+</section>
+
+<!-- PWODWI MAJIK -->
+
 <section id="majik">
 <h2>Pwodwi Majik</h2>
 <div class="products">
+
 <div class="card">
-<img src="https://placehold.co/300x250?text=Pwodwi+Majik">
+<img src="https://placehold.co/300x250?text=Pwodwi+Majik" alt="Pwodwi Majik">
 <h3>Pwodwi Majik</h3>
 <p class="price">Kontakte nou</p>
 </div>
+
 </div>
 </section>
 
-<section id="iphone">
-<h2>iPhone</h2>
+<!-- PHONE -->
+
+<section id="phone">
+<h2>Phone</h2>
 <div class="products">
+
 <div class="card">
-<img src="https://placehold.co/300x250?text=iPhone">
+<img src="https://placehold.co/300x250?text=iPhone" alt="iPhone">
 <h3>iPhone</h3>
 <p class="price">Kontakte nou</p>
 </div>
+
+<div class="card">
+<img src="https://placehold.co/300x250?text=Samsung" alt="Samsung">
+<h3>Samsung</h3>
+<p class="price">Kontakte nou</p>
+</div>
+
+<div class="card">
+<img src="https://placehold.co/300x250?text=Tecno" alt="Tecno">
+<h3>Tecno</h3>
+<p class="price">Kontakte nou</p>
+</div>
+
 </div>
 </section>
 
-<section id="android">
-<h2>Android</h2>
-<div class="products">
-<div class="card">
-<img src="https://placehold.co/300x250?text=Android">
-<h3>Telefòn Android</h3>
-<p class="price">Kontakte nou</p>
-</div>
-</div>
-</section>
+<!-- KONSTRIKSYON -->
 
 <section id="konstriksyon">
 <h2>Konstriksyon</h2>
 <div class="products">
+
 <div class="card">
-<img src="https://placehold.co/300x250?text=Konstriksyon">
+<img src="https://placehold.co/300x250?text=Konstriksyon" alt="Konstriksyon">
 <h3>Materyèl Konstriksyon</h3>
 <p class="price">Kontakte nou</p>
 </div>
+
 </div>
 </section>
+
+<!-- PANO SOLEY -->
 
 <section id="pano">
 <h2>Pano Solèy</h2>
 <div class="products">
+
 <div class="card">
-<img src="https://placehold.co/300x250?text=Pano+Soley">
+<img src="https://placehold.co/300x250?text=Pano+Soley" alt="Pano Solèy">
 <h3>Pano Solèy</h3>
 <p class="price">Kontakte nou</p>
 </div>
+
 </div>
 </section>
 
 <nav>
 <a href="#">Akèy</a>
-<a href="#majik">Majik</a>
-<a href="#iphone">Telefòn</a>
+<a href="#kategori">Kategori</a>
+<a href="#phone">Phone</a>
 <a href="#konstriksyon">Konstriksyon</a>
 <a href="#pano">Pano Solèy</a>
 </nav>
@@ -171,8 +303,10 @@ nav a{
 <script>
 document.getElementById("search").addEventListener("input",function(){
  const value=this.value.toLowerCase();
+
  document.querySelectorAll(".card").forEach(card=>{
- card.style.display=card.innerText.toLowerCase().includes(value)?"":"none";
+  card.style.display=
+   card.innerText.toLowerCase().includes(value)?"":"none";
  });
 });
 </script>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ht">
 <head>
@@ -11,114 +10,146 @@
 
 body{
  margin:0;
- background:#fff;
- color:#171717;
+ background:#f5f6fa;
+ color:#172033;
  font-family:Arial,sans-serif;
- padding-bottom:75px;
+ padding-bottom:90px;
 }
 
 header{
+ background:white;
  padding:22px 16px;
- background:#fff;
- border-bottom:1px solid #eee;
  text-align:center;
+ border-bottom:1px solid #eee;
 }
 
 header h1{
  margin:0;
- font-size:25px;
+ font-size:23px;
  font-weight:900;
 }
 
 header p{
  color:#777;
  margin:7px 0 0;
-}
-
-.search{
- padding:15px;
-}
-
-.search input{
- width:100%;
- padding:14px;
- border:1px solid #ddd;
- border-radius:12px;
- font-size:16px;
+ font-size:13px;
 }
 
 section{
- padding:10px 15px 22px;
+ padding:16px;
 }
 
-section h2{
- font-size:21px;
- margin-bottom:14px;
+h2{
+ font-size:20px;
+ margin:5px 0 16px;
+}
+
+/* PAGE SYSTEM */
+
+.page{display:none}
+.page.active{display:block}
+
+/* HOME CATEGORY CARDS */
+
+.home-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+
+.home-category{
+ background:white;
+ border:1px solid #e4e7ed;
+ border-radius:17px;
+ overflow:hidden;
+ text-decoration:none;
+ color:#172033;
+ box-shadow:0 2px 5px rgba(0,0,0,.03);
+ cursor:pointer;
+}
+
+.home-category img{
+ width:100%;
+ height:145px;
+ object-fit:cover;
+ display:block;
+}
+
+.home-category h3{
+ font-size:15px;
+ margin:12px 10px 14px;
 }
 
 /* KATEGORI */
 
 .category-list{
- display:flex;
- flex-direction:column;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
  gap:11px;
 }
 
 .category{
+ background:white;
+ border:1px solid #e4e7ed;
+ border-radius:14px;
+ padding:10px;
  display:flex;
  align-items:center;
- gap:13px;
- padding:10px;
- border:1px solid #eee;
- border-radius:14px;
- text-decoration:none;
- color:#171717;
- background:white;
+ gap:9px;
+ cursor:pointer;
+ text-align:left;
+ color:#172033;
+ font-weight:bold;
+ font-size:13px;
+ min-width:0;
 }
 
 .category img{
- width:72px;
- height:72px;
+ width:48px;
+ height:48px;
  object-fit:cover;
  border-radius:10px;
- background:#f7f7f7;
 }
 
-.category-info{
- flex:1;
+.category.active{
+ border:2px solid #3157c8;
+ background:#f0f4ff;
 }
 
-.category-info h3{
- margin:0 0 6px;
- font-size:16px;
+.search{
+ margin:15px 0;
 }
 
-.category-info p{
- margin:0;
- color:#777;
- font-size:12px;
+.search input{
+ width:100%;
+ padding:15px;
+ border:1px solid #dce0e8;
+ border-radius:13px;
+ font-size:15px;
+ outline:none;
+ background:white;
 }
 
-.arrow{
- font-size:23px;
- color:#777;
- padding-right:5px;
+.search input:focus{
+ border-color:#3157c8;
 }
 
 /* PRODUCTS */
 
 .products{
  display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:13px;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
 }
 
 .card{
- border:1px solid #eee;
+ position:relative;
+ border:1px solid #e8e8e8;
  border-radius:14px;
  overflow:hidden;
  background:white;
  padding:9px;
+ min-width:0;
 }
 
 .card img{
@@ -130,16 +161,43 @@ section h2{
 }
 
 .card h3{
- font-size:15px;
- margin:10px 0 5px;
+ font-size:14px;
+ margin:10px 0 6px;
 }
 
 .price{
  font-weight:bold;
  color:#a87921;
+ font-size:14px;
+ margin:5px 0;
 }
 
-/* BOTTOM NAV */
+.favorite-btn{
+ position:absolute;
+ top:13px;
+ right:13px;
+ width:35px;
+ height:35px;
+ border:0;
+ border-radius:50%;
+ background:white;
+ font-size:21px;
+ cursor:pointer;
+ color:#777;
+}
+
+.favorite-btn.saved{
+ color:#e43d62;
+}
+
+.empty{
+ text-align:center;
+ padding:35px 10px;
+ color:#777;
+ grid-column:1/-1;
+}
+
+/* NAVIGATION */
 
 nav{
  position:fixed;
@@ -147,19 +205,52 @@ nav{
  left:0;
  right:0;
  background:white;
- border-top:1px solid #ddd;
+ border-top:1px solid #e5e5e5;
  display:flex;
  justify-content:space-around;
- padding:15px 5px;
- z-index:10;
+ align-items:center;
+ padding:9px 2px calc(9px + env(safe-area-inset-bottom));
+ z-index:100;
 }
 
-nav a{
- text-decoration:none;
- color:#222;
- font-size:12px;
+nav button{
+ flex:1;
+ border:0;
+ background:none;
+ color:#777;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:5px;
+ font-size:10px;
  font-weight:bold;
+ cursor:pointer;
 }
+
+nav button svg{
+ width:23px;
+ height:23px;
+ stroke:currentColor;
+ fill:none;
+ stroke-width:1.9;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+nav button.active{
+ color:#3157c8;
+}
+
+/* OTHER PAGES */
+
+.info-box{
+ background:white;
+ border:1px solid #eee;
+ border-radius:15px;
+ padding:18px;
+ line-height:1.7;
+}
+
 </style>
 </head>
 
@@ -170,145 +261,395 @@ nav a{
 <p>Byenveni nan magazen nou an</p>
 </header>
 
-<div class="search">
-<input id="search" placeholder="Chèche yon pwodwi...">
+<!-- HOME -->
+
+<div id="home" class="page active">
+
+<section>
+<h2>Byenveni</h2>
+<p style="color:#777;font-size:14px;margin-top:-8px">
+Dekouvri pwodwi nou yo
+</p>
+
+<div class="home-grid">
+
+<div class="home-category" onclick="openCategory('majik')">
+<img src="images/pwodwi-majik.jpg" alt="Pwodwi Majik">
+<h3>Pwodwi Majik</h3>
+</div>
+
+<div class="home-category" onclick="openCategory('phone')">
+<img src="images/telefon.jpg" alt="Telefòn">
+<h3>Telefòn</h3>
+</div>
+
+<div class="home-category" onclick="openCategory('konstriksyon')">
+<img src="images/konstriksyon.jpg" alt="Konstriksyon">
+<h3>Konstriksyon</h3>
+</div>
+
+<div class="home-category" onclick="openCategory('pano')">
+<img src="images/pano-soley.jpg" alt="Pano Solèy">
+<h3>Pano Solèy</h3>
+</div>
+
+</div>
+</section>
+
 </div>
 
 <!-- KATEGORI -->
 
-<section id="kategori">
+<div id="kategori" class="page">
+
+<section>
+
 <h2>Kategori</h2>
 
 <div class="category-list">
 
-<a class="category" href="#majik">
-<img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=300" alt="Pwodwi Majik">
-<div class="category-info">
-<h3>Pwodwi Majik</h3>
-<p>Pwodwi tradisyonèl</p>
-</div>
-<span class="arrow">›</span>
-</a>
+<button class="category active" onclick="selectCategory('all',this)">
+Tout pwodwi
+</button>
 
-<a class="category" href="#phone">
-<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300" alt="Phone">
-<div class="category-info">
-<h3>Phone</h3>
-<p>iPhone · Samsung · Tecno</p>
-</div>
-<span class="arrow">›</span>
-</a>
+<button class="category" onclick="selectCategory('majik',this)">
+<img src="images/pwodwi-majik.jpg">
+Pwodwi Majik
+</button>
 
-<a class="category" href="#pano">
-<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=300" alt="Pano Solèy">
-<div class="category-info">
-<h3>Pano Solèy</h3>
-<p>Enèji solè</p>
-</div>
-<span class="arrow">›</span>
-</a>
+<button class="category" onclick="selectCategory('phone',this)">
+<img src="images/telefon.jpg">
+Telefòn
+</button>
 
-<a class="category" href="#konstriksyon">
-<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=300" alt="Konstriksyon">
-<div class="category-info">
-<h3>Konstriksyon</h3>
-<p>Materyèl konstriksyon</p>
-</div>
-<span class="arrow">›</span>
-</a>
+<button class="category" onclick="selectCategory('konstriksyon',this)">
+<img src="images/konstriksyon.jpg">
+Konstriksyon
+</button>
+
+<button class="category" onclick="selectCategory('pano',this)">
+<img src="images/pano-soley.jpg">
+Pano Solèy
+</button>
 
 </div>
+
+<div class="search">
+<input id="search"
+type="search"
+placeholder="Chèche yon pwodwi, sèvis, oswa katye..."
+oninput="renderProducts()">
+</div>
+
+<h2 id="product-heading">Tout pwodwi</h2>
+
+<div class="products" id="product-list"></div>
+
 </section>
-
-<!-- PWODWI MAJIK -->
-
-<section id="majik">
-<h2>Pwodwi Majik</h2>
-<div class="products">
-
-<div class="card">
-<img src="https://placehold.co/300x250?text=Pwodwi+Majik" alt="Pwodwi Majik">
-<h3>Pwodwi Majik</h3>
-<p class="price">Kontakte nou</p>
 </div>
 
-</div>
+<!-- FAVORI -->
+
+<div id="favori" class="page">
+<section>
+<h2>Favori</h2>
+<p style="color:#777;font-size:13px">
+Pwodwi ou te sove yo.
+</p>
+<div class="products" id="favorite-list"></div>
 </section>
-
-<!-- PHONE -->
-
-<section id="phone">
-<h2>Phone</h2>
-<div class="products">
-
-<div class="card">
-<img src="https://placehold.co/300x250?text=iPhone" alt="iPhone">
-<h3>iPhone</h3>
-<p class="price">Kontakte nou</p>
 </div>
 
-<div class="card">
-<img src="https://placehold.co/300x250?text=Samsung" alt="Samsung">
-<h3>Samsung</h3>
-<p class="price">Kontakte nou</p>
+<!-- KAT PEYE -->
+
+<div id="katpeye" class="page">
+<section>
+<h2>Kat Peye</h2>
+
+<div class="info-box">
+<h3>Enfòmasyon sou peman</h3>
+<p>Kontakte nou pou plis enfòmasyon sou fason pou peye.</p>
 </div>
 
-<div class="card">
-<img src="https://placehold.co/300x250?text=Tecno" alt="Tecno">
-<h3>Tecno</h3>
-<p class="price">Kontakte nou</p>
-</div>
-
-</div>
 </section>
-
-<!-- KONSTRIKSYON -->
-
-<section id="konstriksyon">
-<h2>Konstriksyon</h2>
-<div class="products">
-
-<div class="card">
-<img src="https://placehold.co/300x250?text=Konstriksyon" alt="Konstriksyon">
-<h3>Materyèl Konstriksyon</h3>
-<p class="price">Kontakte nou</p>
 </div>
 
+<!-- INFO NOU -->
+
+<div id="infounou" class="page">
+<section>
+<h2>Info Nou</h2>
+
+<div class="info-box">
+<h3>ELDORADO SHOP LAKAY</h3>
+<p>Byenveni nan magazen nou an.</p>
+<p>Nou la pou ede w jwenn pwodwi ou bezwen yo.</p>
+<p>Kontakte nou pou plis enfòmasyon.</p>
 </div>
+
 </section>
-
-<!-- PANO SOLEY -->
-
-<section id="pano">
-<h2>Pano Solèy</h2>
-<div class="products">
-
-<div class="card">
-<img src="https://placehold.co/300x250?text=Pano+Soley" alt="Pano Solèy">
-<h3>Pano Solèy</h3>
-<p class="price">Kontakte nou</p>
 </div>
 
-</div>
-</section>
+<!-- BOTTOM NAV -->
 
 <nav>
-<a href="#">Akèy</a>
-<a href="#kategori">Kategori</a>
-<a href="#phone">Phone</a>
-<a href="#konstriksyon">Konstriksyon</a>
-<a href="#pano">Pano Solèy</a>
+
+<button class="active" onclick="showPage('home',this)">
+<svg viewBox="0 0 24 24">
+<path d="m3 10 9-7 9 7"/>
+<path d="M5 9v12h14V9"/>
+<path d="M9 21v-7h6v7"/>
+</svg>
+Akèy
+</button>
+
+<button onclick="showPage('kategori',this)">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="3" width="7" height="7" rx="1"/>
+<rect x="14" y="3" width="7" height="7" rx="1"/>
+<rect x="3" y="14" width="7" height="7" rx="1"/>
+<rect x="14" y="14" width="7" height="7" rx="1"/>
+</svg>
+Kategori
+</button>
+
+<button onclick="showPage('katpeye',this)">
+<svg viewBox="0 0 24 24">
+<rect x="2" y="5" width="20" height="14" rx="2"/>
+<path d="M2 10h20"/>
+<path d="M6 15h4"/>
+</svg>
+Kat Peye
+</button>
+
+<button onclick="showPage('favori',this)">
+<svg viewBox="0 0 24 24">
+<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
+</svg>
+Favori
+</button>
+
+<button onclick="showPage('infounou',this)">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"/>
+<path d="M12 11v6"/>
+<path d="M12 7h.01"/>
+</svg>
+Info Nou
+</button>
+
 </nav>
 
 <script>
-document.getElementById("search").addEventListener("input",function(){
- const value=this.value.toLowerCase();
 
- document.querySelectorAll(".card").forEach(card=>{
-  card.style.display=
-   card.innerText.toLowerCase().includes(value)?"":"none";
+/* PRODUCT DATA */
+
+const products = [
+
+{
+id:1,
+name:"Pwodwi Majik",
+category:"majik",
+image:"https://placehold.co/300x250?text=Pwodwi+Majik",
+price:"Kontakte nou"
+},
+
+{
+id:2,
+name:"iPhone",
+category:"phone",
+image:"https://placehold.co/300x250?text=iPhone",
+price:"Kontakte nou"
+},
+
+{
+id:3,
+name:"Samsung",
+category:"phone",
+image:"https://placehold.co/300x250?text=Samsung",
+price:"Kontakte nou"
+},
+
+{
+id:4,
+name:"Tecno",
+category:"phone",
+image:"https://placehold.co/300x250?text=Tecno",
+price:"Kontakte nou"
+},
+
+{
+id:5,
+name:"Materyèl Konstriksyon",
+category:"konstriksyon",
+image:"https://placehold.co/300x250?text=Konstriksyon",
+price:"Kontakte nou"
+},
+
+{
+id:6,
+name:"Pano Solèy",
+category:"pano",
+image:"https://placehold.co/300x250?text=Pano+Soley",
+price:"Kontakte nou"
+}
+
+];
+
+let currentCategory="all";
+
+let favorites=JSON.parse(
+ localStorage.getItem("eldoradoFavorites") || "[]"
+);
+
+/* NAVIGATION */
+
+function showPage(page,button){
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
  });
-});
+
+ document.getElementById(page).classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ if(button) button.classList.add("active");
+
+ if(page==="favori") renderFavorites();
+
+ window.scrollTo(0,0);
+}
+
+/* CATEGORY */
+
+function openCategory(category){
+
+ showPage("kategori",
+ document.querySelectorAll("nav button")[1]);
+
+ const buttons=document.querySelectorAll(".category");
+
+ buttons.forEach(b=>b.classList.remove("active"));
+
+ currentCategory=category;
+
+ renderProducts();
+
+ window.scrollTo(0,0);
+}
+
+function selectCategory(category,button){
+
+ currentCategory=category;
+
+ document.querySelectorAll(".category").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ button.classList.add("active");
+
+ document.getElementById("search").value="";
+
+ renderProducts();
+}
+
+/* PRODUCT CARDS */
+
+function makeCard(product){
+
+ const saved=favorites.includes(product.id);
+
+ return `
+ <div class="card">
+ <button class="favorite-btn ${saved?'saved':''}"
+ onclick="toggleFavorite(${product.id})">
+ ${saved?'♥':'♡'}
+ </button>
+
+ <img src="${product.image}" alt="${product.name}">
+
+ <h3>${product.name}</h3>
+
+ <p class="price">${product.price}</p>
+ </div>
+ `;
+}
+
+/* SEARCH AND CATEGORY FILTER */
+
+function renderProducts(){
+
+ const query=document.getElementById("search")
+ .value.toLowerCase().trim();
+
+ let filtered=products.filter(product=>{
+
+  const matchesSearch=
+   product.name.toLowerCase().includes(query) ||
+   product.category.toLowerCase().includes(query);
+
+  // Search always checks every category.
+  const matchesCategory=
+   query ? true :
+   currentCategory==="all" ||
+   product.category===currentCategory;
+
+  return matchesSearch && matchesCategory;
+
+ });
+
+ document.getElementById("product-heading").innerText=
+ query ? "Rezilta rechèch" :
+ currentCategory==="all" ? "Tout pwodwi" :
+ currentCategory==="majik" ? "Pwodwi Majik" :
+ currentCategory==="phone" ? "Telefòn" :
+ currentCategory==="konstriksyon" ? "Konstriksyon" :
+ "Pano Solèy";
+
+ document.getElementById("product-list").innerHTML=
+ filtered.length
+ ? filtered.map(makeCard).join("")
+ : `<p class="empty">Pa gen pwodwi ki koresponn.</p>`;
+}
+
+/* FAVORITES */
+
+function toggleFavorite(id){
+
+ if(favorites.includes(id)){
+  favorites=favorites.filter(item=>item!==id);
+ }else{
+  favorites.push(id);
+ }
+
+ localStorage.setItem(
+  "eldoradoFavorites",
+  JSON.stringify(favorites)
+ );
+
+ renderProducts();
+ renderFavorites();
+}
+
+function renderFavorites(){
+
+ const favoriteProducts=products.filter(product=>
+  favorites.includes(product.id)
+ );
+
+ document.getElementById("favorite-list").innerHTML=
+ favoriteProducts.length
+ ? favoriteProducts.map(makeCard).join("")
+ : `<p class="empty">Ou poko gen pwodwi nan Favori.</p>`;
+}
+
+/* START */
+
+renderProducts();
+
 </script>
 
 </body>

@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eldorado Shop Lakay</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#fff;
+ color:#171717;
+ font-family:Arial,sans-serif;
+ padding-bottom:75px;
+}
+header{
+ padding:22px 16px;
+ background:#fff;
+ border-bottom:1px solid #eee;
+ text-align:center;
+}
+header h1{
+ margin:0;
+ font-size:25px;
+ font-weight:900;
+}
+header p{
+ color:#777;
+ margin:7px 0 0;
+}
+.search{
+ padding:15px;
+}
+.search input{
+ width:100%;
+ padding:14px;
+ border:1px solid #ddd;
+ border-radius:12px;
+ font-size:16px;
+}
+section{
+ padding:10px 15px 22px;
+}
+section h2{
+ font-size:21px;
+ margin-bottom:14px;
+}
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+.card{
+ border:1px solid #eee;
+ border-radius:14px;
+ overflow:hidden;
+ background:white;
+ padding:9px;
+}
+.card img{
+ width:100%;
+ height:145px;
+ object-fit:contain;
+ border-radius:9px;
+ background:#f7f7f7;
+}
+.card h3{
+ font-size:15px;
+ margin:10px 0 5px;
+}
+.price{
+ font-weight:bold;
+ color:#a87921;
+}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:white;
+ border-top:1px solid #ddd;
+ display:flex;
+ justify-content:space-around;
+ padding:15px 5px;
+}
+nav a{
+ text-decoration:none;
+ color:#222;
+ font-size:13px;
+ font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ELDORADO SHOP LAKAY</h1>
+<p>Byenveni nan magazen nou an</p>
+</header>
+
+<div class="search">
+<input id="search" placeholder="Chèche yon pwodwi...">
+</div>
+
+<section id="majik">
+<h2>Pwodwi Majik</h2>
+<div class="products">
+<div class="card">
+<img src="https://placehold.co/300x250?text=Pwodwi+Majik">
+<h3>Pwodwi Majik</h3>
+<p class="price">Kontakte nou</p>
+</div>
+</div>
+</section>
+
+<section id="iphone">
+<h2>iPhone</h2>
+<div class="products">
+<div class="card">
+<img src="https://placehold.co/300x250?text=iPhone">
+<h3>iPhone</h3>
+<p class="price">Kontakte nou</p>
+</div>
+</div>
+</section>
+
+<section id="android">
+<h2>Android</h2>
+<div class="products">
+<div class="card">
+<img src="https://placehold.co/300x250?text=Android">
+<h3>Telefòn Android</h3>
+<p class="price">Kontakte nou</p>
+</div>
+</div>
+</section>
+
+<section id="konstriksyon">
+<h2>Konstriksyon</h2>
+<div class="products">
+<div class="card">
+<img src="https://placehold.co/300x250?text=Konstriksyon">
+<h3>Materyèl Konstriksyon</h3>
+<p class="price">Kontakte nou</p>
+</div>
+</div>
+</section>
+
+<section id="pano">
+<h2>Pano Solèy</h2>
+<div class="products">
+<div class="card">
+<img src="https://placehold.co/300x250?text=Pano+Soley">
+<h3>Pano Solèy</h3>
+<p class="price">Kontakte nou</p>
+</div>
+</div>
+</section>
+
+<nav>
+<a href="#">Akèy</a>
+<a href="#majik">Majik</a>
+<a href="#iphone">Telefòn</a>
+<a href="#konstriksyon">Konstriksyon</a>
+<a href="#pano">Pano Solèy</a>
+</nav>
+
+<script>
+document.getElementById("search").addEventListener("input",function(){
+ const value=this.value.toLowerCase();
+ document.querySelectorAll(".card").forEach(card=>{
+ card.style.display=card.innerText.toLowerCase().includes(value)?"":"none";
+ });
+});
+</script>
+
+</body>
+</html>
